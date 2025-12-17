@@ -1,0 +1,541 @@
+/* --- Reset & Variabel --- */
+:root {
+    --primary-color: #1a1a1a; /* Hitam Arang (Header/Footer) */
+    --accent-color: #dc2626;  /* Merah Balap (Tombol/Aksen) */
+    --text-color: #333333;    /* Teks Gelap */
+    --light-bg: #f3f4f6;      /* Abu-abu Sangat Muda (Background) */
+    --white: #ffffff;         /* Putih Bersih */
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header & Navigasi --- */
+header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between; /* Mendorong konten ke kiri & kanan */
+    align-items: center;
+    
+    /* TAMBAHKAN/UBAH BAGIAN INI: */
+    width: 100%;           /* Paksa lebar menjadi 100% layar */
+    max-width: 100%;       /* Pastikan tidak dibatasi 1100px lagi */
+    padding: 0 50px;       /* Memberi jarak (napas) dari pinggir layar */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--white);
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+.btn-nav {
+    background-color: var(--accent-color);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* --- Hero Section --- */
+.hero {
+    /* FORMAT: linear-gradient(gelap, gelap), url('nama-file-gambar.jpg'); */
+    
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('pexels-kindelmedia-8550634 (1).jpg');
+    
+    /* Agar gambar menutupi seluruh area tanpa gepeng/terpotong */
+    background-size: cover;
+    
+    /* Agar gambar tetap di tengah */
+    background-position: center;
+    
+    /* Properti lain biarkan tetap sama */
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #e65100;
+}
+
+/* --- Tutorial Grid --- */
+.section-padding {
+    padding: 4rem 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s;
+    border-top: 4px solid var(--accent-color);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* --- MARKETPLACE (SPAREPART) --- */
+.marketplace-section {
+    /* Menggunakan warna merah (accent) sesuai banner di foto */
+    background-color: var(--accent-color); 
+    
+    /* Teks putih agar kontras di atas merah */
+    color: #ffffff; 
+    
+    padding: 4rem 20px;
+    text-align: center;
+}
+
+/* Ubah tombol di dalamnya agar terlihat bagus di background merah */
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ffffff; /* Garis putih */
+    color: #ffffff;            /* Teks putih */
+    margin-top: 20px;
+    padding: 10px 25px;
+    border-radius: 5px;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff; /* Saat hover jadi putih */
+    color: var(--accent-color); /* Teks jadi merah */
+}
+
+/* --- Footer --- */
+/* --- Footer (Update agar warna otomatis) --- */
+footer {
+    /* Menggunakan primary-color agar seragam dengan header */
+    background-color: var(--primary-color); 
+    color: #cbd5e1; /* Warna teks footer tetap terang */
+    padding-top: 3rem;
+}
+
+
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.copyright {
+    text-align: center;
+    padding: 1.5rem;
+    /* Membuat warna sedikit lebih gelap dari primary color secara otomatis */
+    filter: brightness(85%); 
+    background-color: var(--primary-color);
+    font-size: 0.9rem;
+}
+
+/* --- Responsiveness (Mobile) --- */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2rem; }
+    .nav-container { flex-direction: column; gap: 1rem; }
+}
+
+/* --- Mengatur Bagian Tutorial agar Full Width --- */
+#tutorials {
+    max-width: 100%;       /* Memaksa lebar menjadi 100% layar */
+    width: 100%;           /* Memastikan mengambil seluruh ruang */
+    padding-left: 50px;    /* Memberi jarak aman dari pinggir kiri layar */
+    padding-right: 50px;   /* Memberi jarak aman dari pinggir kanan layar */
+}
+
+/* Opsional: Agar kartu tidak menjadi terlalu gepeng (terlalu lebar) di layar besar */
+/* Kita bisa membatasi lebar maksimal kartu jika dirasa terlalu lebar */
+/* Hapus bagian di bawah ini jika Anda ingin kartu benar-benar melar habis */
+
+
+/* --- CSS Khusus Halaman Detail Tutorial --- */
+
+.tutorial-detail {
+    padding: 3rem 20px;
+    background-color: var(--white);
+    min-height: 80vh; /* Agar footer tidak naik ke tengah jika konten sedikit */
+}
+
+/* Membatasi lebar konten agar enak dibaca (tidak terlalu lebar ke pinggir) */
+.detail-container {
+    max-width: 800px; 
+    margin: 0 auto; /* Posisi tengah */
+}
+
+.page-title {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Video Wrapper: Agar video responsif dan selalu di tengah */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* Rasio 16:9 untuk YouTube */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    margin-bottom: 3rem;
+    background-color: #000;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Kotak Daftar Alat */
+.tools-box {
+    background-color: #f1f5f9; /* Abu-abu sangat muda */
+    padding: 2rem;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent-color);
+}
+
+.tools-box h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.tools-list li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tools-list i {
+    color: var(--accent-color); /* Ikon check warna oranye */
+}
+
+
+/* --- CSS MINI POPUP (POPOVER) --- */
+
+/* 1. Membuat Card menjadi patokan posisi */
+.card-relative {
+    position: relative; /* Wajib ada agar popup tidak kabur keluar card */
+}
+
+/* 2. Desain Kotak Popup */
+.mini-popup {
+    display: none; /* Sembunyi dulu */
+    position: absolute; /* Melayang bebas */
+    bottom: 70px; /* Jarak dari bawah card (tepat di atas tombol) */
+    left: 50%;
+    transform: translateX(-50%); /* Agar pas di tengah-tengah card */
+    
+    width: 250px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2); /* Bayangan agar timbul */
+    border: 1px solid #eee;
+    z-index: 10;
+    padding: 10px;
+    text-align: left;
+    
+    /* Animasi Muncul */
+    animation: popUpAnim 0.3s ease-out;
+}
+
+/* Header kecil (Judul & Tombol X) */
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.close-mini {
+    cursor: pointer;
+    font-weight: bold;
+    color: #ff4d4d;
+}
+
+/* Link di dalam popup */
+.mini-popup a {
+    display: block;
+    padding: 8px 10px;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.mini-popup a:hover {
+    background-color: #f1f5f9;
+    color: var(--accent-color);
+}
+
+/* Panah kecil di bawah kotak (Segitiga) */
+.arrow-down {
+    position: absolute;
+    bottom: -8px; /* Keluar sedikit ke bawah */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; 
+    height: 0; 
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #fff; /* Warna panah sama dengan background */
+}
+
+/* Animasi */
+@keyframes popUpAnim {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* --- ATURAN GRID UTAMA (UNTUK LAPTOP/PC) --- */
+/* Pastikan ini TIDAK ada di dalam kurung @media manapun */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Wajib 3 kolom */
+    gap: 30px;
+    width: 100%;
+}
+
+/* --- ATURAN RESPONSIF (KHUSUS HP & TABLET) --- */
+/* Kode ini hanya aktif jika layar dikecilkan */
+
+/* Untuk Tablet (Layar sedang) -> Jadi 2 kolom */
+@media screen and (max-width: 900px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Untuk HP (Layar kecil) -> Jadi 1 kolom */
+@media screen and (max-width: 600px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Perbaikan agar di HP tidak terlalu mepet pinggir */
+    #tutorials {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* --- CSS REVISI HALAMAN DETAIL (2 KOLOM) --- */
+
+/* 1. Container yang lebih lebar khusus halaman ini */
+.detail-wide-container {
+    max-width: 1200px; /* Melebarkan area konten (sebelumnya 800px) */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.tutorial-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* 2. Grid System (Membagi Kiri & Kanan) */
+.tutorial-grid {
+    display: grid;
+    /* Kolom kiri (Video) ambil 65%, Kolom kanan (Alat) ambil sisanya */
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    align-items: start; /* Agar konten mulai dari atas */
+}
+
+/* Styling Kolom Kiri */
+.step-description {
+    margin-top: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Styling Kolom Kanan (Sidebar) */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Jarak antara kotak beli dan kotak alat */
+}
+
+/* Kotak Beli (Marketplace) */
+.buy-box {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.buy-box h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.buy-box p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+/* Tombol Marketplace */
+.btn-market {
+    display: block; /* Agar tombol tumpuk ke bawah */
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.btn-market:hover {
+    opacity: 0.9;
+    color: white;
+}
+
+.shopee {
+    background-color: #ee4d2d; /* Warna Oranye Shopee */
+}
+
+.toped {
+    background-color: #42b549; /* Warna Hijau Tokopedia */
+}
+
+/* Revisi Tools Box agar pas di sidebar */
+.tools-box {
+    background-color: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent-color);
+}
+
+.tools-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.tools-list li {
+    font-size: 0.95rem; /* Font sedikit diperkecil agar muat */
+}
+
+/* --- RESPONSIF UTK HALAMAN DETAIL --- */
+@media (max-width: 900px) {
+    .tutorial-grid {
+        grid-template-columns: 1fr; /* Di HP/Tablet jadi 1 kolom ke bawah */
+    }
+    
+    .sidebar {
+        flex-direction: column-reverse; /* Di HP, alat dulu baru beli (opsional) */
+    }
+}

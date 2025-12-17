@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIY Otocare - Solusi Perawatan Kendaraan Mandiri</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-wrench"></i> DIY Otocare
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#tutorials">Tutorial</a></li>
+                    <li><a href="#marketplace">Sparepart</a></li>
+                    <li><a href="#contact" class="btn-nav">Hubungi Kami</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Rawat Kendaraanmu Sendiri Seperti Pro</h1>
+            <p>Platform edukasi perbaikan kendaraan mandiri dan marketplace sparepart terpercaya.</p>
+            <a href="#tutorials" class="btn-primary">Mulai Belajar</a>
+        </div>
+    </section>
+
+ <section id="tutorials" class="container section-padding">
+        <h2 class="section-title">Kategori Tutorial</h2>
+        
+        <div class="grid-container">
+            
+            <div class="card card-relative">
+                <div class="card-icon"><i class="fas fa-oil-can"></i></div>
+                <h3>Ganti Oli & Cairan</h3>
+                <p>Panduan langkah demi langkah mengganti oli mesin, oli gardan, air radiator, dan lain-lain.</p>
+                
+                <a href="javascript:void(0)" onclick="toggleMiniPopup(this)" class="read-more">Lihat Panduan &rarr;</a>
+
+                <div class="mini-popup" id="popup-oli">
+                    <div class="popup-header">
+                        <span>Pilih Menu:</span>
+                        <span class="close-mini" onclick="closeMiniPopup(this)">&times;</span>
+                    </div>
+                    <a href="ganti-oli.html"><i class="fas fa-oil-can"></i> Oli Mesin & Gardan</a>
+                    <a href="#"><i class="fas fa-fill-drip"></i> Minyak Rem</a>
+                    <a href="#"><i class="fas fa-thermometer-half"></i> Air Radiator</a>
+                    <div class="arrow-down"></div>
+                </div>
+            </div> <div class="card">
+                <div class="card-icon"><i class="fas fa-car-battery"></i></div>
+                <h3>Kelistrikan</h3>
+                <p>Cara aman mengecek aki, mengganti sekring, dan perbaikan lampu.</p>
+                <a href="#" class="read-more">Lihat Panduan &rarr;</a>
+            </div> <div class="card">
+                <div class="card-icon"><i class="fas fa-tools"></i></div>
+                <h3>Perawatan Mesin Ringan</h3>
+                <p>Tips tune-up sederhana, ganti busi, dan pembersihan filter udara.</p>
+                <a href="#" class="read-more">Lihat Panduan &rarr;</a>
+            </div> </div> </section>
+
+    <section id="marketplace" class="marketplace-section">
+        <div class="container">
+            <h2>Butuh Sparepart Original?</h2>
+            
+            <p>Temukan suku cadang yang tepat untuk kendaraan Anda langsung dari mitra terpercaya kami.</p>
+            <a href="https://www.tokopedia.com/search?st=&q=sparepart%20motor&srp_component_id=02.01.00.00&srp_page_id=&srp_page_title=&navsource=" class="btn-secondary">Cari Sparepart</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-about">
+                <h4>DIY Otocare</h4>
+                <p>Memberdayakan pemilik kendaraan untuk melakukan perawatan mandiri dengan aman dan tepat.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Link Cepat</h4>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 DIY Otocare. All Rights Reserved.</p>
+        </div>
+ 
+<script>
+    function toggleMiniPopup(btn) {
+        // Cari elemen popup yang merupakan 'saudara' dari tombol yang diklik
+        var card = btn.parentElement; 
+        var popup = card.querySelector('.mini-popup');
+
+        // Jika sedang terbuka, tutup. Jika tertutup, buka.
+        if (popup.style.display === "block") {
+            popup.style.display = "none";
+        } else {
+            // Tutup semua popup lain dulu biar gak numpuk
+            closeAllPopups();
+            popup.style.display = "block";
+        }
+    }
+
+    function closeMiniPopup(closeBtn) {
+        // Cari popup terdekat dari tombol X dan sembunyikan
+        var popup = closeBtn.closest('.mini-popup');
+        popup.style.display = "none";
+    }
+
+    // Fungsi tambahan: Klik di mana saja di luar untuk menutup popup
+    document.addEventListener('click', function(event) {
+        // Jika yang diklik BUKAN bagian dari .card-relative
+        if (!event.target.closest('.card-relative')) {
+            closeAllPopups();
+        }
+    });
+
+    function closeAllPopups() {
+        var popups = document.querySelectorAll('.mini-popup');
+        popups.forEach(function(p) {
+            p.style.display = 'none';
+        });
+    }
+</script>
+</body>
+
+</body>
+</html>
